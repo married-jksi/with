@@ -206,12 +206,12 @@ body.locked{overflow:hidden}
 #endingMedia{height:100%}
 .ending img{width:100%;height:100%;object-fit:cover;display:block}
 .ending::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.5));pointer-events:none}
-.ending-q{position:absolute;left:0;right:0;bottom:11%;z-index:1;margin:0;padding:0 24px;text-align:center;color:#fff;font-size:15px;line-height:1.85;text-shadow:0 1px 8px rgba(0,0,0,.45)}
-.ending-q small{display:block;margin-top:18px;font-size:13px;opacity:.92}
+.ending-q{position:absolute;left:0;right:0;bottom:11%;z-index:1;margin:0;padding:0 24px;text-align:center;color:#fff;font-size:14px;line-height:1.85;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.ending-q small{display:block;margin-top:12px;font-size:13px;opacity:.92}
 /* 밝은 배경 사진: 글귀를 위쪽 빈 곳에 진한 색으로 */
 .ending.q-top{background:var(--bg)}
 .ending.q-top::after{display:none}
-.ending.q-top .ending-q{top:13%;bottom:auto;color:var(--title);text-shadow:none}
+.ending.q-top .ending-q{top:7%;bottom:auto;color:var(--title);text-shadow:none}
 .ending.q-top .ending-q small{color:var(--sub);opacity:1}
 .ending-end{padding:34px 24px calc(120px + env(safe-area-inset-bottom));text-align:center;background:var(--bg)}
 .ee-en{font:italic 500 15px/1.4 var(--en);letter-spacing:.08em;color:var(--accent);margin:0 0 8px}
@@ -403,6 +403,14 @@ body.locked{overflow:hidden}
   <section class="ending" id="ending">
     <div id="endingMedia"></div>
     <p class="ending-q" id="endingQuote"></p>
+<!-- ▼▼▼ 맨 아래 사진 위 글귀 ▼▼▼
+     아래 'endingText' 칸에 글귀를 그대로 붙여 넣으세요. 줄바꿈도 그대로 보입니다.
+     'endingSource' 칸에는 출처를 한 줄로 적으세요. (비워두면 글귀가 나오지 않습니다) -->
+<script type="text/plain" id="endingText">
+</script>
+<script type="text/plain" id="endingSource">
+</script>
+<!-- ▲▲▲ 여기까지 ▲▲▲ -->
   </section>
   <div class="ending-end"><p class="ee-en">Thank you for celebrating with us</p><p class="ee-ko">축하해 주셔서 진심으로 감사합니다.</p></div>
 </div>
@@ -456,8 +464,8 @@ const CONTENT = {
     '소개안내': '내가 아는 당신은…',
     '스토리대표사진': 'story/cover.webp',
     '마무리문구': '축하해 주셔서 진심으로 감사합니다.',
-    '하단글귀': '너가 매일 행복할 수는 없지만,\n행복한 일들은 매일 있어.',
-    '하단글귀출처': "- 월트디즈니 '곰돌이 푸' 중"
+    '하단글귀': '',        // 글귀는 아래 HTML의 endingText 칸에 붙여 넣습니다
+    '하단글귀출처': ''
   },
   profile: [
     { '구분': '신랑', '이름': '안재관', '표기': 'Groom · 신랑', '사진': 'profile/groom.webp', '사진위치': '50% 0%', '사진확대': 1,
@@ -617,8 +625,11 @@ function render(D) {
   }).join('');
   $('#qaAll').textContent = '모두 펼치기';
 
-  $('#endingQuote').innerHTML = br(S['하단글귀'] || '') + (S['하단글귀출처'] ? `<small>${esc(S['하단글귀출처'])}</small>` : '');
-  $('#endingQuote').hidden = !S['하단글귀'];
+  const pasted = (($('#endingText') || {}).textContent || '').trim();
+  const pastedSrc = (($('#endingSource') || {}).textContent || '').trim();
+  const qText = pasted || S['하단글귀'] || '', qSrc = pasted ? pastedSrc : (S['하단글귀출처'] || '');
+  $('#endingQuote').innerHTML = br(qText.split('\n').map(l => l.trim()).join('\n')) + (qSrc ? `<small>${esc(qSrc)}</small>` : '');
+  $('#endingQuote').hidden = !qText;
   buildDock();
   reveal(rendered);
   rendered = true;
