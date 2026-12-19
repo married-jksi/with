@@ -35,7 +35,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .preview-note{position:sticky;top:0;z-index:30;background:var(--title);color:#F7F5F1;font:12px/1.5 var(--serif);text-align:center;padding:7px 14px}
 .ph{display:flex;align-items:center;justify-content:center;background:var(--tone,#E3DED6);color:rgba(74,69,63,.5);font:italic 15px var(--en);letter-spacing:.06em}
 
-.cover{position:relative;height:100svh;min-height:560px;max-height:920px;overflow:hidden;background:var(--soft)}
+.cover{position:relative;height:var(--cover-h,100svh);min-height:560px;max-height:920px;overflow:hidden;background:var(--soft)}
 .cv-photo,.cv-photo>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,10,0) 52%,rgba(20,16,10,.28) 100%);pointer-events:none}
 .cv-hw{position:absolute;left:6%;right:6%;bottom:calc(12% + env(safe-area-inset-bottom));z-index:2;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25)) drop-shadow(0 2px 10px rgba(0,0,0,.25))}
@@ -125,8 +125,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 
 .gal{padding:100px 0 88px}
 .gal .head{padding:0 28px}
-.gv{position:relative;background:var(--alt);overflow:hidden;touch-action:pan-y;transition:height .4s ease}
-.gv img{width:100%;height:100%;object-fit:cover;transition:opacity .35s ease;-webkit-touch-callout:none;pointer-events:none}
+.gv{position:relative;background:var(--alt);overflow:hidden;touch-action:pan-y}
+.gv img{width:100%;height:100%;object-fit:contain;transition:opacity .35s ease;-webkit-touch-callout:none;pointer-events:none}
 .gv .ph{position:absolute;inset:0;display:none}
 .gv.missing .ph{display:flex}
 .gv.missing img{opacity:0}
@@ -649,13 +649,18 @@ const G = CONFIG.GALLERY;
 const gName = i => pad2(i + 1) + '.' + G.ext;
 const gv = $('#gv'), gvImg = $('#gvImg');
 let cur = 0, shown = 0;
-function fitMain(ratio) { gv.style.height = Math.round(gv.clientWidth * ratio) + 'px'; }
+const GV_RATIO = 1.5;   // 갤러리 큰 사진 칸은 항상 세로 2:3 (사진을 넘겨도 칸 크기가 변하지 않게)
+function fitMain() { gv.style.height = Math.round(gv.clientWidth * GV_RATIO) + 'px'; }
+function lockCover() {   // 대문 높이를 처음 화면 높이로 고정
+  document.documentElement.style.setProperty('--cover-h', Math.round(Math.min(920, Math.max(560, window.innerHeight))) + 'px');
+}
+lockCover();
 gvImg.addEventListener('load', () => {
   gv.classList.remove('missing');
-  fitMain(gvImg.naturalHeight / gvImg.naturalWidth || 1.25);
+  fitMain();
   gvImg.style.opacity = 1;
 });
-gvImg.addEventListener('error', () => { if (tryJpg(gvImg)) return; gv.classList.add('missing'); fitMain(1.25); });
+gvImg.addEventListener('error', () => { if (tryJpg(gvImg)) return; gv.classList.add('missing'); fitMain(); });
 function setMain(i) {
   cur = (i + G.count) % G.count;
   gvImg.style.opacity = 0;
@@ -756,7 +761,8 @@ window.addEventListener('resize', () => {
   lastW = window.innerWidth;
   fitDesc();
   fitThumbs();
-  if (gvImg.naturalWidth && !gv.classList.contains('missing')) fitMain(gvImg.naturalHeight / gvImg.naturalWidth); else fitMain(1.25);
+  fitMain();
+  lockCover();
   const i = Math.round(sx.scrollLeft / sx.clientWidth); sx.scrollTo({ left: i * sx.clientWidth });
 });
 
@@ -1010,7 +1016,7 @@ async function init() {
     im.complete ? set() : im.addEventListener('load', set, { once: true }); };
   if (CONFIG.LETTER_PHOTO) $('#letterPhoto').innerHTML = img(CONFIG.LETTER_PHOTO, 'Photo', { alt: '두 사람 사진' }); else $('#letterPhoto').hidden = true;
   ['#letterPhoto', '#ending', '#break1', '#break2', '#break3'].forEach(sel => keepRatio($(sel)));
-  fitMain(1.25);
+  fitMain();
   setMain(0);
   buildThumbs();
   showDock();
