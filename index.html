@@ -295,7 +295,7 @@ body.locked{overflow:hidden}
     <p class="in-to" id="introTo">To. 소중한 분께</p>
     <div class="env" aria-hidden="true">
       <div class="env-back"></div>
-      <div class="env-letter"><b>WITH GRATITUDE</b><span>소중한 분들께 전하는 소식</span><i>From. 안재관, 윤상인</i></div>
+      <div class="env-letter"><b>WITH GRATITUDE</b><span>소중한 분들께 전하는 소식</span><i>From. 안재관 · 윤상인 </i></div>
       <div class="env-front"></div>
       <div class="env-flap"></div>
       <div class="env-seal"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 20.3c-.3 0-.6-.1-.8-.3C7.4 16.8 3.5 13.5 3.5 9.4 3.5 6.9 5.4 5 7.8 5c1.6 0 3.1.8 4.2 2.1C13.1 5.8 14.6 5 16.2 5c2.4 0 4.3 1.9 4.3 4.4 0 4.1-3.9 7.4-7.7 10.6-.2.2-.5.3-.8.3z"/></svg></div>
@@ -322,7 +322,7 @@ body.locked{overflow:hidden}
   <section class="sec alt" id="about">
     <p class="label rv">ABOUT US</p>
     <h2 class="title rv">서로를 소개합니다</h2>
-    <p class="hint rv" id="aboutHint">서로가 직접 써 준 소개예요</p>
+    <p class="hint rv" id="aboutHint">서로가 직접 써 준 소개입니다</p>
     <div class="couple" id="couple"></div>
   </section>
 
@@ -407,8 +407,14 @@ body.locked{overflow:hidden}
      아래 'endingText' 칸에 글귀를 그대로 붙여 넣으세요. 줄바꿈도 그대로 보입니다.
      'endingSource' 칸에는 출처를 한 줄로 적으세요. (비워두면 글귀가 나오지 않습니다) -->
 <script type="text/plain" id="endingText">
+당신의 하루는 어땠는지 묻고 싶다.
+작은 것들로 자신을 조금은 위로해줬는지,
+그래도 바쁜 와중에 밥은 거르지 않았는지,
+그래도 노을을 한 번쯤 바라봤는지,
+좋아하는 노래 몇 곡은 들었는지.
 </script>
 <script type="text/plain" id="endingSource">
+『사랑할 기회』 중에서
 </script>
 <!-- ▲▲▲ 여기까지 ▲▲▲ -->
   </section>
@@ -889,7 +895,7 @@ form.addEventListener('submit', async e => {
     if (entry) { gb.unshift(entry); renderGb(); }
     form.reset(); counts(); $('#fPw').hidden = true;
     closeForm();
-    toast(!CONFIG.API_URL ? '미리보기라 저장되지는 않았어요' : isPrivate ? '비공개 글로 등록되었어요. 감사합니다' : '축하 글이 등록되었어요. 감사합니다');
+    toast(!CONFIG.API_URL ? '미리보기라 저장되지는 않았어요' : isPrivate ? '비공개 글로 등록되었어요. 감사합니다♥' : '축하 글이 등록되었어요. 감사합니다♥');
   } catch (err) {
     const fe = $('#formErr');
     fe.textContent = err.message || '등록하지 못했어요. 잠시 후 다시 시도해 주세요.';
